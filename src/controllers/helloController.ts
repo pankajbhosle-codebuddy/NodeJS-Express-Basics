@@ -11,7 +11,8 @@ export const sayHelloFromParams = (req: Request, res: Response) => {
 
 export const sayHelloFromBody = (req: Request, res: Response) => {
   
-    if (!req?.body?.username) {
+    if (!req?.body?.username || typeof req.body.username !== "string" ||
+  req.body.username.trim() === "") {
       return res.status(400).json({ message: "Username is required" });
     }
   const username = req.body.username;
