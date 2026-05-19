@@ -34,6 +34,16 @@ describe("Hello API", () => {
         message: "Hello, 123!",
       });
     });
+
+    it("should work 400 if username is not provided", async () => {
+      const response = await request(app).get("/hello/");
+
+      expect(response.status).toBe(400);
+
+      expect(response.body).toEqual({
+        message: "Username is required",
+      });
+    });
   });
 
   describe("POST /hello", () => {
